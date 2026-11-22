@@ -50,9 +50,9 @@ Per stap en per gate een logregel bij het begin en bij het einde, zodat het Dash
 | Testsoort | `testsuiterun.started`, daarna `fcd-testsuiterun.progressed` | `testsuiterun.finished` |
 | Quality gate | `fcd-qualitygate.started` | `fcd-qualitygate.evaluated` |
 
-- **Mensgate:** wacht de gate op een mens, dan staat dat in `waitingFor` van `fcd-qualitygate.started`. Bij de goedkeuring "merge op main" stuurt de werkplek-run die logregel als alle automatische gates open zijn; de gate wacht tot er een lokale run is.
+- **Goedkeuring:** wacht de gate op een mens, dan staat dat in `waitingFor` van `fcd-qualitygate.started`. Bij de goedkeuring "merge op main" stuurt de werkplek-run die logregel als alle automatische gates open zijn; de gate wacht tot er een lokale run is.
 - **`excerpt`:** één regel uit de uitvoer van een mislukte stap, hoogstens 300 tekens, zonder regeleinden. De afzender maskeert geheimen; het Dashboard toont hem als tekst, nooit als HTML.
-- **Achterwaarts compatibel:** een Dashboard met 0.4.0 leest logregels van 0.3.x. Zonder de nieuwe logregels toont het Dashboard minder (geen tussenstand, geen wachtende mensgate). Stuur de nieuwe soorten pas naar een Dashboard dat 0.4.0 kent: een ouder Dashboard weigert ze.
+- **Achterwaarts compatibel:** een Dashboard met 0.4.0 leest logregels van 0.3.x. Zonder de nieuwe logregels toont het Dashboard minder (geen tussenstand, geen wachtende goedkeuring). Stuur de nieuwe soorten pas naar een Dashboard dat 0.4.0 kent: een ouder Dashboard weigert ze.
 
 ## Stappen per container
 
@@ -60,7 +60,7 @@ Een container met dezelfde versie en dezelfde code als wat draait, slaat zijn st
 
 Een stap met `level: container` in de configuratie (statische controle, unittests, contracttest, bouwen) draait per container van het deelproduct. Dan staat de container in `subject.content.container` van `taskrun.started`, `taskrun.finished` en de testlogregels. Zonder `container` geldt de stap voor het hele deelproduct. Zo laat het Dashboard per container een eigen rij zien.
 
-## Voorbeeld: de mensgate wacht
+## Voorbeeld: de goedkeuring wacht
 
 ```json
 {

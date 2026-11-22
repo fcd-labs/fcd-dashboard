@@ -69,7 +69,7 @@ class DemoTest {
             spec: {afterSteps: [lint, unit-tests]}
             ---
             kind: QualityGate
-            metadata: {name: human, title: Mensgate}
+            metadata: {name: human, title: Goedkeuring}
             spec: {beforeSteps: [lint, release], approval: dashboard-button, approver: sim007}
             ---
             kind: Explanation

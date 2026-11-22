@@ -143,7 +143,7 @@ const waiting: LiveRun = {
     {
       kind: 'gate',
       name: 'human',
-      title: 'Mensgate',
+      title: 'Goedkeuring',
       status: 'waiting',
       explains: [],
       waitingFor: { kind: 'human', name: 'Pat' },
