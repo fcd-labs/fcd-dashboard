@@ -4,6 +4,9 @@ Alle wijzigingen per versie. Formaat: [Keep a Changelog](https://keepachangelog.
 
 ## [Unreleased]
 
+### Gewijzigd
+- nginx antwoordt alleen op de eigen hostnamen (127.0.0.1, localhost, host.docker.internal en dashboard-frontend; anders 421) en de eigen origin (anders 403).
+
 ## [0.5.0] - 2026-11-21
 
 ### Toegevoegd

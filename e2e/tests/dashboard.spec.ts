@@ -101,3 +101,21 @@ test('rejects a log line that does not conform to the contract', async ({ reques
   const response = await request.post('/api/v1/events', { data: { context: {}, subject: {} } });
   expect(response.status()).toBe(400);
 });
+
+test('answers on its own host names and its own origin', async ({ request, baseURL }) => {
+  // The kind does not exist, so nothing is ever claimed here.
+  const claim = (headers: Record<string, string>) =>
+    request.post('/api/v1/commands/claim?kind=e2e-none', { headers });
+  for (const origin of ['http://other.example', 'null', 'http://127.0.0.1:1']) {
+    expect((await claim({ Origin: origin })).status(), origin).toBe(403);
+  }
+  for (const path of ['/', '/api/v1/overview', '/api/v1/live']) {
+    const headers = { Host: 'other.example:8080', Origin: 'http://other.example:8080' };
+    expect((await request.get(path, { headers })).status(), path).toBe(421);
+  }
+  // The products send their log lines to host.docker.internal; the frontend sends its own origin.
+  const viaDocker = await request.get('/api/v1/overview', { headers: { Host: 'host.docker.internal:8070' } });
+  expect(viaDocker.status()).toBe(200);
+  const own = await request.get('/api/v1/overview', { headers: { Origin: new URL(baseURL!).origin } });
+  expect(own.status()).toBe(200);
+});
